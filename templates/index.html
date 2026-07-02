@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>SMS Spam Detector</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Spam Detector</title>
 <style>
   :root {
     --bg: #0f1115;
@@ -15,9 +16,13 @@
     --ham: #4ade80;
   }
   * { box-sizing: border-box; }
-  body {
+  html, body {
     margin: 0;
+    padding: 0;
+  }
+  body {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -34,8 +39,17 @@
     padding: 32px;
     margin: 24px;
   }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  p.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+  h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+    line-height: 1.25;
+  }
+  p.subtitle {
+    color: var(--muted);
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
   textarea {
     width: 100%;
     min-height: 120px;
@@ -44,7 +58,7 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     color: var(--text);
-    font-size: 14px;
+    font-size: 16px; 
     resize: vertical;
     font-family: inherit;
   }
@@ -52,7 +66,7 @@
   button {
     margin-top: 14px;
     width: 100%;
-    padding: 12px;
+    padding: 14px;
     border: none;
     border-radius: 10px;
     background: var(--accent);
@@ -60,8 +74,10 @@
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
   button:hover { opacity: 0.9; }
+  button:active { opacity: 0.8; }
   .result {
     margin-top: 20px;
     padding: 16px;
@@ -70,6 +86,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
   }
   .badge {
     padding: 4px 12px;
@@ -78,15 +96,40 @@
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
+    white-space: nowrap;
   }
   .badge.spam { background: rgba(255,107,107,0.15); color: var(--spam); }
   .badge.ham { background: rgba(74,222,128,0.15); color: var(--ham); }
-  .confidence { color: var(--muted); font-size: 13px; }
+  .confidence {
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+
+  @media (max-width: 400px) {
+    .card {
+      padding: 22px 18px;
+      margin: 12px;
+      border-radius: 14px;
+    }
+    h1 { font-size: 19px; }
+    p.subtitle { font-size: 13px; margin-bottom: 18px; }
+    textarea { min-height: 100px; padding: 12px; }
+    .result {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .card { max-width: 560px; padding: 40px; }
+  }
 </style>
 </head>
 <body>
   <div class="card">
-    <h1>SMS Spam Detector</h1>
+    <h1>Email Spam Detector</h1>
     <p class="subtitle">Paste a message below to check if it's spam or ham.</p>
 
     <form method="POST" action="/predict">

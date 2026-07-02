@@ -1,0 +1,25 @@
+# Data & models (regenerate locally, don't commit)
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+*.egg-info/
+
+# Kaggle credentials — never commit this
+kaggle.json
+
+# OS/editor junk
+.DS_Store
+.vscode/
+.idea/
+
+# Flask
+instance/
+.env
